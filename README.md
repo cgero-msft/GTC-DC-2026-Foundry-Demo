@@ -39,35 +39,48 @@ how they are secured, are in [Architecture and operations](docs/architecture-ope
 | Goal | What you need | Start here |
 | --- | --- | --- |
 | Try the local agent | A Windows PC with an NVIDIA GPU. No Azure account. | Local quickstart below |
-| Build the full cloud and local demo | The above, plus your own Azure subscription with preview access | [Azure setup](docs/cloud-setup.md) |
+| Build the full cloud and local demo | The above, plus your own Azure subscription and model access | [Azure setup](docs/cloud-setup.md) |
 | Run the disconnect, trace, speech and evaluation scenarios | The full demo | [Demo walkthrough](docs/demo-walkthrough.md) |
 | Understand the resources, identity and costs | Nothing | [Architecture and operations](docs/architecture-operations.md) |
 
-## What you need
+## What you need to bring
 
-**For the local agent**
+The repository supplies the code, the synthetic data and the setup commands.
+You bring the hardware, the accounts and the access below.
 
-- Windows and native CPython **3.13**.
-- An NVIDIA GPU for which the Foundry Local catalog offers the
-  `WebGPUExecutionProvider` and the exact model `qwen2.5-7b-instruct-generic-gpu:4`.
-  `nvidia-smi.exe` must be on the path; the memory protections read it.
-- Several GB of free disk for Python environments and model files. Check the
-  catalog size before downloading.
-- Internet while you install and download. None is needed afterwards.
+**To run the local agent**
+
+| You bring | Details |
+| --- | --- |
+| A Windows PC with an NVIDIA GPU | The Foundry Local catalog must offer your machine the `WebGPUExecutionProvider` and the exact model `qwen2.5-7b-instruct-generic-gpu:4`. The session ran on a Surface Laptop Ultra with an NVIDIA RTX Spark GPU. |
+| The NVIDIA driver | `nvidia-smi.exe` must be on the path; the memory protections read it. |
+| Python 3.13 | Native CPython for Windows, already installed. `setup --install` then adds the Foundry Local SDK, Microsoft Agent Framework and the other packages. There is no separate Foundry Local installer to run. |
+| Git | To clone the repository into a short path. |
+| Free disk space | Several GB for the Python environments and the model files. Check the catalog size before downloading. |
+| An internet connection | For the install and the model download. None is needed afterwards. |
+| Microsoft Edge | To open the page. The evaluation run also drives Edge. |
 
 See the official [Foundry Local prerequisites](https://learn.microsoft.com/azure/foundry-local/get-started)
 for supported operating systems and runtimes.
 
-**For the full demo, also**
+**To build the full cloud and local demo, also**
 
-- Azure CLI, PowerShell 7, and the Azure Developer CLI with the agent extension
-  at the versions named in `azure.yaml`.
-- Your own Azure subscription where you can create resources and assign roles.
-- Access you may have to request: Foundry hosted agents (preview), the
-  Fireworks-hosted Nemotron models, and quota for the five model deployments in
-  `config/models.json`. The setup does not substitute other models.
-- Edge for the page and the evaluation capture. A microphone only for speech.
-  Node.js only for the UI tests.
+| You bring | Details |
+| --- | --- |
+| An Azure account with an active subscription | One you are allowed to spend on. See the cost below. |
+| Permission to create resources and assign roles | Owner on the subscription, or Contributor together with a role that can assign roles. Contributor alone cannot assign roles. |
+| Fireworks on Foundry turned on for the subscription | It serves the NVIDIA Nemotron models. A subscription Owner or Contributor reads the terms and registers the `Fireworks.EnableDeploy` feature once. |
+| Model quota in West US 3 | For the five deployments in `config/models.json`: Nemotron 3 Ultra, Nemotron Lightning, the model router, GPT-5.4 mini and text-embedding-3-large. The setup does not substitute other models. |
+| Foundry hosted agents in West US 3 | The cloud agent runs in Foundry Agent Service. Check that your subscription can create hosted agents in that region. |
+| Azure CLI, PowerShell 7 and the Azure Developer CLI (azd) | azd 1.37.0 or later, with its `azure.ai.agents` extension at 1.0.0-beta.22 or later. `azure.yaml` sets these minimums. |
+| Your public IPv4 address | It is added to the Azure Storage firewall so you can load the data. On a corporate network, ask which address or route is approved. |
+| A network connection you can drop | Ethernet you can unplug or Wi-Fi you can turn off, for the offline part. |
+| A microphone (optional) | Only for speech. |
+| Node.js (optional) | Only for the UI tests. |
+
+You do **not** need Docker, a GPU in Azure, or an NVIDIA account or API key.
+[Azure setup](docs/cloud-setup.md) explains each item and maps every product
+name on the slide to the step that creates it.
 
 **What it costs.** The local agent costs nothing to run. The Azure half is
 billed while its resource group exists: about **$4 a day** when idle, at West

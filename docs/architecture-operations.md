@@ -31,16 +31,16 @@ flowchart LR
 
 | Resource | Purpose and ongoing cost considerations |
 | --- | --- |
-| Foundry AIServices account and `field` project | Hosted agent, model deployment and project connections; preview/region availability and model terms apply |
-| Five cloud deployments in `config/models.json` | Nemotron Ultra, Nemotron Lightning, quality model-router, GPT-5.4 mini judge and text-embedding-3-large; routing targets are explicitly pinned, not silently substituted |
-| Azure AI Search Basic | Synthetic manual knowledge source/base and cited retrieval; fixed recurring service charge plus applicable usage |
+| Microsoft Foundry account (kind AIServices) and `field` project | Hosted agent in Foundry Agent Service, model deployments, Foundry Toolbox and project connections; preview/region availability and model terms apply |
+| Five cloud deployments in `config/models.json` | NVIDIA Nemotron 3 Ultra (NVFP4) and Nemotron Lightning, both served by Fireworks on Foundry, quality model-router, GPT-5.4 mini judge and text-embedding-3-large; routing targets are explicitly pinned, not silently substituted |
+| Azure AI Search Basic | Foundry IQ: synthetic manual knowledge source/base and cited retrieval; fixed recurring service charge plus applicable usage |
 | Storage Standard LRS | Eight seeded tables, three mutable synthetic action/idempotency tables, private manuals container; Entra authentication, shared account keys disabled |
-| ACR Basic | Remote Linux/amd64 MCP image build and immutable digest; recurring registry/storage and build charges |
-| VNet-integrated Consumption Container Apps environment | Storage service-endpoint subnet for the three authenticated CPU MCP services; no GPU server is deployed |
+| Azure Container Registry Basic | Remote Linux/amd64 MCP image build and immutable digest; recurring registry/storage and build charges |
+| VNet-integrated Consumption Azure Container Apps environment | Storage service-endpoint subnet for the three authenticated CPU MCP services; no GPU server is deployed |
 | Three MCP Container Apps | Work orders/diagnosis, parts/stock/orders, and OR-Tools scheduling; warm minimum replicas incur idle charges |
 | Tools managed identity and scoped RBAC | Table access, registry pull and work-orders model-calling/project state permissions without storage keys |
-| Standard Key Vault | MCP authentication key stored in Azure, read into setup process memory; no local key file or secret CLI argument |
-| Log Analytics and Application Insights | Hosted/local traces and runtime diagnostics; ingestion/retention charges apply |
+| Standard Azure Key Vault | MCP authentication key stored in Azure, read into setup process memory; no local key file or secret CLI argument |
+| Log Analytics and Application Insights (Azure Monitor) | Hosted/local traces and runtime diagnostics, shown per agent in Foundry Control Plane; ingestion/retention charges apply |
 
 ### What it costs to leave running
 
@@ -95,7 +95,9 @@ Azure CLI sign-in is performed by you. Setup verifies that the active enabled
 subscription matches the selected azd environment and that ARM/service endpoints
 remain inside its resource group. Tool identities use scoped RBAC; model/tool
 calls do not fall back to another user, service principal, audience or API key.
-Cloud code runs with its hosted managed identity, not your interactive identity.
+The hosted agent runs with its own Microsoft Entra identity (Microsoft Entra
+Agent ID), which Foundry creates, and the tool services run with their managed
+identity. Neither uses your interactive identity.
 The synthetic business rules and authentication remain separate from any UI
 approval controls. An order in this demo is an Azure Table record, not a purchase.
 

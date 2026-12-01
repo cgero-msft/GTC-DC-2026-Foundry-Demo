@@ -69,7 +69,9 @@ are checking a new project's roles and network access.
 ## 3. Traces recorded offline arrive after reconnecting
 
 While offline, the local agent writes its traces to a cache on disk. After you
-reconnect they are sent to Application Insights and show up in Foundry.
+reconnect they are sent to Application Insights and show up in Foundry Control
+Plane, under the laptop agent you registered in step 6 of the
+[Azure setup](cloud-setup.md).
 
 1. Run scenario 2 and ask at least one question while offline.
 2. Reconnect and **leave the console running** so the cache can send. If you stop
@@ -154,8 +156,8 @@ Close the interactive console first. Your project needs the hosted agent and the
 
 `--check-only` confirms access, the judge, the agent and the tool definitions. It
 asks no questions and costs nothing. `--run` **costs money**: it asks all 15
-questions of each runtime through the real page, then grades every answer on four
-Foundry criteria (tool call accuracy, task adherence, relevance and
+questions of each runtime through the real page, then grades every answer with
+four built-in Foundry evaluators (tool call accuracy, task adherence, relevance and
 groundedness), which is 120 grading decisions. It runs one question at a time and
 pauses for a minute between the two runtimes. Edge must be installed.
 

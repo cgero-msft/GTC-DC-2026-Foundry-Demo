@@ -1,9 +1,9 @@
 # Azure setup: build the cloud half in your subscription
 
 This guide creates the Azure side of the demo in your own subscription: a
-Foundry project, the model deployments, the data and manuals, the tool services
-and the hosted agent. Finish the README's Python setup first, and run everything
-from the repository root.
+Microsoft Foundry project, the model deployments, the data and manuals, the tool
+services and the hosted agent. Finish the README's Python setup first, and run
+everything from the repository root.
 
 > **Status.** These are the steps the demo's Azure side was built with, adapted
 > so they no longer depend on the original machine. They have **not yet been run
@@ -14,38 +14,74 @@ from the repository root.
 nothing. Adding `--apply` is what makes changes. Apply a step only when its plan
 shows no blockers.
 
+## Products this guide sets up
+
+The [architecture slide](images/architecture.png) uses product names. This table
+says what each one is in your subscription and which step creates it.
+
+| Name on the slide | What it is here | Step |
+| --- | --- | --- |
+| Azure | One resource group, `rg-<environment>`, in West US 3. | 2 |
+| Foundry Hosted Agent | `contoso-field-agent`: the agent code in `src`, running in Foundry Agent Service inside your Microsoft Foundry project. | 5 |
+| Agent Framework | Microsoft Agent Framework, the Python library both the hosted agent and the laptop agent are written with. The README's Python setup installs it. | README |
+| Entra Agent ID | The Microsoft Entra identity that Foundry creates for the hosted agent. The agent calls models and tools as that identity, not as you. You do not create it. | 5 |
+| Foundry Toolbox (MCP) | One MCP endpoint in the Foundry project. Behind it are three MCP tool services on Azure Container Apps and the knowledge base. Their image is in Azure Container Registry, their key in Azure Key Vault and their data in Azure Table Storage. | 4 |
+| Foundry IQ | An Azure AI Search knowledge base and knowledge source over the three manuals, which are stored in Azure Blob Storage. | 3 |
+| Model Router | The `model-router` deployment in the Foundry project. | 3 |
+| Nemotron 3 Ultra, NVFP4, Fireworks on Foundry | The `nemotron-3-ultra` deployment: NVIDIA's model in its NVFP4 build, catalog name `FW-Nemotron-3-Ultra-NVFP4`, served by Fireworks on Foundry. | 3 |
+| Application Insights | The Application Insights resource (part of Azure Monitor) connected to the Foundry project, with its Log Analytics workspace. Traces from both agents are stored here. | 2 and 6 |
+| Foundry Control Plane | The part of the Foundry portal that lists your agents and shows their traces. The laptop agent is registered there as an external agent. | 6 |
+| Foundry Evaluations | Evaluation runs in the Foundry project, graded by the `gpt-5.4-mini` deployment. | [Walkthrough](demo-walkthrough.md), scenario 5 |
+| Local Agent, Local Tools, Cached Data | `contoso-field-agent-local` on the laptop, its three read-only tools, and the snapshot copied from your cloud data. | 7 |
+| Qwen 2.5 7B, Foundry Local, WebGPU, RTX Spark | The model `qwen2.5-7b-instruct-generic-gpu:4`, run on the laptop by Foundry Local through its WebGPU execution provider on an NVIDIA GPU. The session used a Surface Laptop Ultra with an NVIDIA RTX Spark GPU. | 7 |
+
+Microsoft renames things. Its own overview page now calls Foundry Control Plane
+"Foundry governance", and in the portal it is the **Manage** area. If a name
+here does not match what you see, the linked Microsoft pages are the authority.
+
 ## Before you start
 
 **Access to arrange first.** These can take time to obtain, and the scripts
 cannot grant them:
 
-- A subscription where you can create resource groups, Foundry, Search, Storage,
-  Key Vault, a container registry, a virtual network and Container Apps, **and
-  assign roles**. Contributor alone may not be allowed to assign roles.
-- Foundry hosted agents, which are in preview.
-- The Fireworks-hosted Nemotron models. These can need Marketplace or Foundry
-  onboarding, and the `Microsoft.CognitiveServices/Fireworks.EnableDeploy`
-  feature must show as Registered.
+- An Azure subscription where you can create a resource group, Microsoft
+  Foundry, Azure AI Search, Azure Storage, Azure Key Vault, Azure Container
+  Registry, a virtual network and Azure Container Apps, **and assign roles**.
+  Contributor alone may not be allowed to assign roles.
+- Foundry hosted agents (Foundry Agent Service) in West US 3. Microsoft
+  documents the service as generally available. The Python hosting package this
+  demo pins, `agent-framework-foundry-hosting`, is a prerelease.
+- Fireworks on Foundry, which serves the two NVIDIA Nemotron models. It has to
+  be turned on once per subscription by a subscription Owner or Contributor: in
+  the Azure portal, open the subscription's **Preview features**, read the
+  terms, and register `Fireworks.EnableDeploy`. The setup checks that
+  `Microsoft.CognitiveServices/Fireworks.EnableDeploy` shows as Registered,
+  which can take up to 30 minutes.
 - Quota in West US 3 for the five deployments in `config\models.json`.
 
 Accept any model or provider terms yourself, through the normal Azure process.
 The scripts never accept terms or register providers or features for you. If
 quota or access is missing, the step stops; it does not swap in another model.
 
-**Tools.** Azure CLI, PowerShell 7, and the Azure Developer CLI with the agent
-extension, at the versions in `azure.yaml`. Install them from the official
+**Tools.** Azure CLI, PowerShell 7, and the Azure Developer CLI (azd) with its
+Foundry agents extension, `azure.ai.agents`. `azure.yaml` sets the minimum
+versions: azd 1.37.0 and extension 1.0.0-beta.22. Install them from the official
 instructions; the Python setup does not install system tools.
 
 **Cost.** The resources are billed for as long as the resource group exists,
 whether or not the page is open: about $4 a day idle at West US 3 list prices on
 30 November 2026, before model usage and logging. See the breakdown in
 [Architecture and operations](architecture-operations.md). The tools plan in
-step 5 prints a live estimate for the tool services; it is not a total bill or
+step 4 prints a live estimate for the tool services; it is not a total bill or
 a spending cap. No GPU service is created in Azure.
 
 References: [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli),
 [azd](https://learn.microsoft.com/azure/developer/azure-developer-cli/install-azd),
 [hosted agents](https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents),
+[Fireworks on Foundry](https://learn.microsoft.com/azure/foundry/how-to/fireworks/enable-fireworks-models),
+[Foundry Toolbox](https://learn.microsoft.com/azure/foundry/agents/concepts/toolbox-overview),
+[Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/foundry-iq-connect),
+[agent identity](https://learn.microsoft.com/azure/foundry/agents/concepts/agent-identity),
 [model deployment](https://learn.microsoft.com/azure/ai-foundry/how-to/deploy-models-openai).
 
 ## 1. Sign in and choose where to deploy
@@ -94,10 +130,12 @@ Good to know:
 & $py scripts\demo.py cloud platform --environment gtc-demo --apply
 ```
 
-This creates, in a resource group named `rg-<environment>`: the Foundry account
-and project, logging, Storage, Search, a container registry, a managed identity
-for the tools, a Key Vault and the network the tool services run in. Names get a
-unique suffix. The outputs are resource IDs and endpoints, never keys.
+This creates, in a resource group named `rg-<environment>`: the Microsoft
+Foundry account and its project, named `field`; a Log Analytics workspace and
+Application Insights; an Azure Storage account; Azure AI Search; Azure Container
+Registry; a managed identity for the tools; Azure Key Vault; and the virtual
+network and Azure Container Apps environment the tool services run in. Names
+get a unique suffix. The outputs are resource IDs and endpoints, never keys.
 
 Good to know:
 
@@ -122,15 +160,17 @@ Good to know:
 & $py scripts\demo.py cloud knowledge --environment gtc-demo --apply
 ```
 
-- **models** deploys the five entries in `config\models.json`: Nemotron 3 Ultra,
-  Nemotron Lightning, a model router, GPT-5.4 mini (used as the evaluation
-  judge) and an embedding model. It checks the exact catalog versions, the
-  feature registration and your quota first.
+- **models** deploys the five entries in `config\models.json` to your Foundry
+  project: NVIDIA Nemotron 3 Ultra and Nemotron Lightning, both served by
+  Fireworks on Foundry; a model router; GPT-5.4 mini, used as the evaluation
+  judge; and the embedding model `text-embedding-3-large`. It checks the exact
+  catalog versions, the feature registration and your quota first.
 - **seed** loads the eight synthetic tables from `data\seed`. It validates every
   file before writing and only adds or updates its own rows.
-- **knowledge** uploads the three synthetic manuals, sets up the Search
-  knowledge source and knowledge base, connects them to Foundry, and waits for
-  indexing to finish.
+- **knowledge** uploads the three synthetic manuals to Azure Blob Storage, sets
+  up the Azure AI Search knowledge source and knowledge base, connects them to
+  the Foundry project, and waits for indexing to finish. This is the box the
+  slide calls Foundry IQ.
 
 Good to know:
 
@@ -155,9 +195,11 @@ $planId = Read-Host 'Reviewed tools plan_id'
 & $py scripts\demo.py cloud toolbox --environment gtc-demo --apply
 ```
 
-This builds one container image in your registry and runs it as three small
-tool services: work orders and diagnosis, parts and stock, and scheduling. It
-then creates the Foundry Toolbox that the hosted agent calls them through.
+This builds one container image in your Azure Container Registry and runs it
+as three small MCP tool services on Azure Container Apps: work orders and
+diagnosis, parts and stock, and scheduling. It then creates the Foundry Toolbox,
+one MCP endpoint in your Foundry project through which the hosted agent reaches
+those three services and the knowledge base.
 
 Good to know:
 
@@ -165,7 +207,7 @@ Good to know:
   files is sent to the build, never your whole folder. Do not replace this with
   a broad `az acr build` that would include `.azure`.
 - Each service requires an API key. The key is generated in memory and stored
-  in your Key Vault. It is never written to a local file, passed on a command
+  in your Azure Key Vault. It is never written to a local file, passed on a command
   line or printed. There is no unauthenticated fallback and no automatic key
   rotation.
 - Scheduling runs on CPU with OR-Tools. The parts service can create synthetic
@@ -180,27 +222,33 @@ Good to know:
 & $py scripts\demo.py cloud verify --environment gtc-demo --diagnosis
 ```
 
-This packages the agent code and deploys it with azd as a Foundry hosted agent,
-wired to the cloud model, the router and your Toolbox.
+This packages the agent code, which is written with Microsoft Agent Framework,
+and deploys it with azd as a hosted agent in Foundry Agent Service, wired to
+Nemotron 3 Ultra, the model router and your Toolbox. Foundry gives the hosted
+agent its own Microsoft Entra identity (Microsoft Entra Agent ID). The agent
+calls models and tools as that identity, not as you.
 
 `cloud verify` reads settings only. It does not prove that the agent can answer.
 **Test it yourself:** ask a read-only question in the agent's Playground in the
 Foundry portal, and check that real tool results come back.
 
-If you get a 401 or 403: azd's standard flow should give the hosted agent the
-permissions it needs, but that has not been confirmed in a fresh subscription.
+If you get a 401 or 403: azd's standard flow should give the hosted agent's
+identity the permissions it needs, but that has not been confirmed in a fresh
+subscription.
 Note the exact missing action, scope and request ID, and take them to your
 administrator. Do not grant Contributor broadly, switch identity or turn off
 authentication to get a test to pass. This kit has no verified extra role
 command to offer.
 
-## 6. Allow trace upload from the laptop
+## 6. Let the laptop's traces show up in Foundry
 
-The laptop sends its traces to Application Insights signed in as **you**, and
-that needs the Monitoring Metrics Publisher role on the Application Insights
-resource. The templates in this repository do not assign it. On the stage
-deployment, uploads were refused with HTTP 403 and no traces arrived until this
-role was added.
+Two things have to be in place, and no command in this repository does either.
+
+**Allow the upload.** The laptop sends its traces to Application Insights signed
+in as **you**, and that needs the Monitoring Metrics Publisher role on the
+Application Insights resource. The templates in this repository do not assign
+it. On the stage deployment, uploads were refused with HTTP 403 and no traces
+arrived until this role was added.
 
 ```powershell
 $appInsights = az resource list --resource-group rg-gtc-demo --resource-type Microsoft.Insights/components --query "[0].id" --output tsv
@@ -209,6 +257,24 @@ az role assignment create --assignee-object-id $principal --assignee-principal-t
 
 Check that `$appInsights` holds one resource ID inside your own resource group
 before running the second command. The role can take a few minutes to apply.
+
+**Register the laptop agent.** Foundry Control Plane shows traces under an agent
+only if that agent is registered in the project. The hosted agent is registered
+when you deploy it. The laptop agent runs outside Foundry, so register it once
+as an external agent. In the Foundry portal:
+
+1. Open your project and select **Build** > **Agents** > **New agent** >
+   **Link external agent**.
+2. Enter `contoso-field-agent-local` as the agent name and again as the OTel
+   agent ID.
+3. Select **Register**.
+
+The name must match exactly, because it is the ID the laptop writes on every
+trace. Until the agent is registered, its traces still arrive in Application
+Insights, but the portal has no agent to show them under. Registering stores a
+name only: Foundry does not host or call the laptop agent. Menu names in the
+portal change; Microsoft's current steps are in
+[Register external agents](https://learn.microsoft.com/azure/foundry/agents/how-to/register-external-agent).
 
 ## 7. Copy the data to the laptop and start the demo
 
@@ -222,7 +288,8 @@ Open http://127.0.0.1:8765/floor and follow the
 [walkthrough](demo-walkthrough.md) for the disconnect and reconnect.
 
 The first command copies your cloud tables and manuals into a local snapshot
-that is never modified afterwards. Use the same `--snapshot` path on every later
+that is never modified afterwards. The second downloads the local model, Qwen
+2.5 7B, through Foundry Local, unless it is already on the machine. Use the same `--snapshot` path on every later
 command. If you ran the local quickstart, its fixture snapshot is kept
 separately and is not overwritten. The local model is downloaded while online
 and loaded before the network drops; nothing is signed in to or downloaded at
