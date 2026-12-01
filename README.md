@@ -9,21 +9,6 @@ This repository is the source for the demo shown at GTC-DC 2026, packaged so you
 can build your own copy. Everything in it is synthetic: Contoso, the equipment,
 the work orders, the parts and the manuals.
 
-## Status: read this first
-
-This is a snapshot taken on 30 November 2026, not a maintained product.
-
-- **Run on one machine.** The demo was built and shown on a Windows on Arm
-  laptop with an NVIDIA RTX GPU. The automated tests also pass on a hosted x64
-  Windows runner, but the demo itself has not been run on an x64 PC. Nothing in
-  the local setup blocks x64; nobody has tried it yet.
-- **Not yet re-run from this packaged copy.** The automated tests and the data
-  preparation pass from this source. A real model run, a fresh Azure deployment
-  and a real disconnect have not been repeated from it. Expect to troubleshoot,
-  most of all on the Azure steps. [Validation](docs/validation.md) lists exactly
-  what was and was not checked.
-- **Preview dependencies.** Several packages and Azure features are preview
-  releases, pinned to the versions that worked on that date. They will drift.
 
 ## What you will see
 
