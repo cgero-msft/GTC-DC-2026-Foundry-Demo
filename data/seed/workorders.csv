@@ -1,0 +1,29 @@
+wo_id,asset_id,date,fault_code,summary,tech_notes,parts_used,status
+WO-E42-001,PMP-003,2026-08-11,E42,seal replaced with SK-P300-02,Coupling looked slightly off; no laser tool on truck.,"[""SK-P300-02""]",closed
+WO-E42-002,PMP-003,2026-08-25,E42,seal replaced with SK-P300-02,Seal faces scored. Flush line clear.,"[""SK-P300-02""]",closed
+WO-E42-003,PMP-003,2026-09-08,E42,seal replaced with SK-P300-02,Recommend alignment check next visit.,"[""SK-P300-02""]",closed
+WO-E42-004,PMP-003,2026-09-22,E42,seal replaced with SK-P300-02,Vibration higher than last visit.,"[""SK-P300-02""]",closed
+WO-E42-005,PMP-003,2026-10-06,E42,seal replaced with SK-P300-02,Coupling looked slightly off; no laser tool on truck.,"[""SK-P300-02""]",closed
+WO-E42-006,PMP-003,2026-10-20,E42,seal replaced with SK-P300-02,Seal faces scored. Flush line clear.,"[""SK-P300-02""]",closed
+WO-E42-007,PMP-003,2026-11-03,E42,seal replaced with SK-P300-02,Recommend alignment check next visit.,"[""SK-P300-02""]",closed
+WO-E42-008,PMP-003,2026-11-17,E42,seal replaced with SK-P300-02,Vibration higher than last visit.,"[""SK-P300-02""]",closed
+WO-OTHER-001,PMP-001,2026-06-19,E31,Motor overcurrent investigated,Electrical checks completed by qualified personnel.,[],closed
+WO-OTHER-002,PMP-002,2026-07-31,E08,Low suction pressure inspected,Suction path checked under the site-approved procedure.,[],closed
+WO-OTHER-003,FAN-201,2026-07-23,F2,Fan motor replaced,Fan stall resolved under the site-approved procedure.,"[""MTR-T200""]",closed
+WO-OTHER-004,YAW-W12,2026-07-18,Y5,Yaw brake pads replaced,Brake inspection completed under the site-approved procedure.,"[""BRK-YD12-P""]",closed
+WO-OTHER-005,PMP-001,2026-06-17,E08,Low suction pressure inspected,Suction path checked under the site-approved procedure.,[],closed
+WO-OTHER-006,PMP-002,2026-10-08,E31,Motor overcurrent investigated,Electrical checks completed by qualified personnel.,[],closed
+WO-OTHER-007,FAN-201,2026-06-13,F2,Fan motor replaced,Fan stall resolved under the site-approved procedure.,"[""MTR-T200""]",closed
+WO-OTHER-008,YAW-W12,2026-10-20,Y5,Yaw brake pads replaced,Brake inspection completed under the site-approved procedure.,"[""BRK-YD12-P""]",closed
+WO-OTHER-009,PMP-001,2026-05-30,E17,Bearing set replaced,Bearing condition reviewed before authorized return to service.,"[""BRG-6205-P300""]",closed
+WO-OTHER-010,PMP-002,2026-06-14,E08,Low suction pressure inspected,Suction path checked under the site-approved procedure.,[],closed
+WO-OTHER-011,FAN-201,2026-07-16,F2,Fan motor replaced,Fan stall resolved under the site-approved procedure.,"[""MTR-T200""]",closed
+WO-OTHER-012,YAW-W12,2026-07-20,Y5,Yaw brake pads replaced,Brake inspection completed under the site-approved procedure.,"[""BRK-YD12-P""]",closed
+WO-OTHER-013,PMP-001,2026-10-23,E31,Motor overcurrent investigated,Electrical checks completed by qualified personnel.,[],closed
+WO-OTHER-014,PMP-002,2026-10-12,E08,Low suction pressure inspected,Suction path checked under the site-approved procedure.,[],closed
+WO-OTHER-015,FAN-201,2026-07-11,F2,Fan motor replaced,Fan stall resolved under the site-approved procedure.,"[""MTR-T200""]",closed
+WO-OTHER-016,YAW-W12,2026-11-04,Y5,Yaw brake pads replaced,Brake inspection completed under the site-approved procedure.,"[""BRK-YD12-P""]",closed
+WO-OTHER-017,PMP-001,2026-10-08,E31,Motor overcurrent investigated,Electrical checks completed by qualified personnel.,[],closed
+WO-OTHER-018,PMP-002,2026-07-17,E17,Bearing set replaced,Bearing condition reviewed before authorized return to service.,"[""BRG-6205-P300""]",closed
+WO-OTHER-019,FAN-201,2026-09-13,F2,Fan motor replaced,Fan stall resolved under the site-approved procedure.,"[""MTR-T200""]",closed
+WO-OTHER-020,YAW-W12,2026-10-19,Y5,Yaw brake pads replaced,Brake inspection completed under the site-approved procedure.,"[""BRK-YD12-P""]",closed

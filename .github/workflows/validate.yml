@@ -1,0 +1,38 @@
+name: Validate attendee source
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned test dependencies
+        run: python -m pip install --timeout 60 --retries 5 --constraint requirements\clients-py313.txt ".[local,diagnosis,dev,floor-observe,floor-ui-test]"
+      - name: Check publishable source
+        run: python tools\release_check.py
+      - name: Prepare explicit synthetic fixture snapshot
+        run: python scripts\demo.py local prepare --source fixtures
+      - name: Unit and injected integration tests
+        run: python -m pytest -q --basetemp .runtime\ci-tests
+      - name: UI behavior
+        run: node --test tests\local_runtime\test_console_floor_ui.cjs
+      - name: Lint
+        run: python -m ruff check .
+      - name: Compile infrastructure without Azure sign-in
+        run: |
+          New-Item -ItemType Directory -Force .runtime\validation | Out-Null
+          az bicep build --file infra\main.bicep --outfile .runtime\validation\main.json

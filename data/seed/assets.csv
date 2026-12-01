@@ -1,0 +1,6 @@
+asset_id,name,model,site,installed,manual
+PMP-001,Pump 1,HydroFlow P-300,Riverside Substation,2020-03-16,P-300 Service Manual
+PMP-002,Pump 2,HydroFlow P-300,Riverside Substation,2020-03-23,P-300 Service Manual
+PMP-003,Pump 3,HydroFlow P-300,Riverside Substation,2020-04-06,P-300 Service Manual
+FAN-201,Transformer cooling fan 1,AeroCool T-200,Riverside Substation,2021-06-14,T-200 Fan Manual
+YAW-W12,Turbine 12 yaw drive,Contoso YD-12,Ridgeline Wind Farm,2022-09-12,YD-12 Yaw Drive Manual

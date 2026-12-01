@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environmentName": {"value": "${AZURE_ENV_NAME}"},
+    "location": {"value": "${AZURE_LOCATION}"},
+    "developerPrincipalId": {"value": "${AZURE_PRINCIPAL_ID}"},
+    "developerClientIp": {"value": "${AZURE_CLIENT_IP}"},
+    "toolsVnetAddressPrefix": {"value": "${TOOLS_VNET_ADDRESS_PREFIX=10.43.0.0/23}"},
+    "toolsAppsSubnetPrefix": {"value": "${TOOLS_APPS_SUBNET_PREFIX=10.43.0.0/26}"}
+  }
+}

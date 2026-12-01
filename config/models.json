@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "deployments": [
+    {
+      "name": "nemotron-3-ultra",
+      "model": {"format": "Fireworks", "name": "FW-Nemotron-3-Ultra-NVFP4", "version": "1"},
+      "sku": {"name": "DataZoneStandard", "capacity": 100},
+      "kind": "chat",
+      "terms": "fireworks"
+    },
+    {
+      "name": "nemotron-lightning",
+      "model": {"format": "Fireworks", "name": "FW-Nemotron-Lightning-3.5-30B-A3B", "version": "1"},
+      "sku": {"name": "DataZoneStandard", "capacity": 100},
+      "kind": "chat",
+      "terms": "fireworks"
+    },
+    {
+      "name": "model-router",
+      "model": {"format": "OpenAI", "name": "model-router", "version": "2025-11-18"},
+      "sku": {"name": "GlobalStandard", "capacity": 10},
+      "kind": "chat",
+      "routing": {
+        "mode": "quality",
+        "models": [
+          {"format": "OpenAI", "name": "gpt-6-astra", "version": "2026-09-03"},
+          {"format": "OpenAI", "name": "gpt-5.4-mini", "version": "2026-03-17"}
+        ]
+      }
+    },
+    {
+      "name": "gpt-5.4-mini",
+      "model": {"format": "OpenAI", "name": "gpt-5.4-mini", "version": "2026-03-17"},
+      "sku": {"name": "GlobalStandard", "capacity": 10},
+      "kind": "chat"
+    },
+    {
+      "name": "text-embedding-3-large",
+      "model": {"format": "OpenAI", "name": "text-embedding-3-large", "version": "1"},
+      "sku": {"name": "GlobalStandard", "capacity": 10},
+      "kind": "embedding"
+    }
+  ]
+}

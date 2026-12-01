@@ -1,0 +1,23 @@
+{
+  "name": "gtc-dc-2026-cloud-laptop-frozen15",
+  "agent": {"name": "contoso-field-agent"},
+  "dataset": {"local_uri": "evals/questions.jsonl"},
+  "options": {"eval_model": "gpt-5.4-mini"},
+  "evaluators": [
+    {"name": "builtin.tool_call_accuracy", "version": "17", "threshold": 3},
+    {"name": "builtin.task_adherence", "version": "19"},
+    {"name": "builtin.relevance", "version": "15", "threshold": 3},
+    {"name": "builtin.groundedness", "version": "19", "threshold": 3}
+  ],
+  "comparison": {
+    "schema_version": 1,
+    "questions_sha256": "a15ecd9b4aea1bf84950affd59357d812da66da92ac102c9384107f969a42a0b",
+    "predictions_sha256": "802ab1c9f2f76280a7baa7df3e835a0a246902380ef13db3bbacb816e6f3c005",
+    "renderer": "Score actual /floor DOM, native or hosted tool calls/results, citations and browser latency. Summaries remain OFF.",
+    "grounding": "Use only actual returned current-turn context, never inject the frozen reference as retrieved evidence.",
+    "unknown": "Require an actual Z999 lookup, explicit not-found wording including no matching manual sections returned, and no substituted fault procedure.",
+    "wire_format": "Canonical function definitions and tool_call/tool_result content; preserve the actual call ID at outer and content levels. Map groundedness tool_definitions.",
+    "aggregation": "All 15 questions per runtime, four criteria, genuine per-item decisions. Errors, missing and not-applicable stay visible; no aggregate agent-accuracy claim.",
+    "execution": "One captured answer per question/runtime; preserve incomplete cases, never automatically re-ask. Grade laptop then cloud with a 60-second cooldown. No shaping after scores."
+  }
+}

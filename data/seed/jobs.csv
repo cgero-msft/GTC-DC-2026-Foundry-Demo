@@ -1,0 +1,5 @@
+job_id,asset_id,work,site,location_id,date,minutes,required_skill,earliest,latest,initial_tech,initial_start
+J-501,PMP-003,PMP-003 seal replacement and laser alignment,Riverside Substation,0,2026-11-19,120,laser-alignment,0,240,,
+J-502,YAW-W12,YAW-W12 brake inspection,Ridgeline Wind Farm,1,2026-11-19,180,mechanical,0,540,dana,0
+J-503,FAN-201,FAN-201 motor check,Riverside Substation,0,2026-11-19,90,electrical,120,480,luis,120
+J-504,PMP-001,PMP-001 quarterly inspection,Riverside Substation,0,2026-11-19,60,mechanical,0,540,mei,60

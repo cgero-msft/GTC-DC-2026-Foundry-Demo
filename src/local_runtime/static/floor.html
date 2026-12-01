@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Field assistant · Contoso Field Console</title>
+  <link rel="stylesheet" href="/static/floor.css">
+  <script defer src="/static/floor.js"></script>
+</head>
+<body class="floor-view">
+  <a class="skip" href="#floor-question">Skip to the question box</a>
+  <header class="bar">
+    <div class="identity">
+      <span class="mark" aria-hidden="true">C</span>
+      <div class="names"><strong>Contoso Field Console</strong><span>Field assistant</span></div>
+    </div>
+    <div class="status" aria-label="Where this is running">
+      <span id="floor-runtime" class="chip" data-state="unknown">LOCAL · UNKNOWN</span>
+      <span id="floor-network" class="chip" data-state="unknown">Network UNKNOWN</span>
+      <a class="console-link" href="/">Full console</a>
+    </div>
+  </header>
+  <main>
+    <p id="floor-readiness" class="banner" role="status">Checking that the local model is ready.</p>
+    <div class="layout">
+      <div class="primary-col">
+        <section class="card ask" aria-labelledby="floor-question-label">
+          <form id="floor-form">
+            <div class="ask-head">
+            <label id="floor-question-label" for="floor-question">Ask the field assistant</label>
+            <div class="prompts" aria-label="Scripted questions">
+              <button type="button" class="prompt" data-prompt="Pump 3 is throwing fault E42. What's the procedure, and do we have the seal kit on the truck?">Pump 3 · fault E42</button>
+              <button type="button" class="prompt" data-prompt="Find the part described as &quot;Bearing set, P-300&quot;. Give its part number and what it fits.">Bearing set · P-300</button>
+              <button type="button" class="prompt" data-prompt="Check the truck stock for part BRK-YD12-P. Show the actual locations and quantities.">Brake kit · stock</button>
+            </div>
+            </div>
+            <div class="ask-row">
+              <textarea id="floor-question" rows="2" maxlength="8000" required placeholder="Describe the fault or the part you need to check."></textarea>
+              <button id="floor-send" class="primary" disabled>Ask</button>
+            </div>
+            <div id="floor-voice-controls" class="voice-controls" hidden>
+              <button id="floor-voice-record" type="button" class="quiet" disabled>Hold to record</button>
+              <p id="floor-voice-status" role="status">Speech input is off.</p>
+            </div>
+          </form>
+          <p id="floor-turn-state" class="turn-state" role="status" data-state="idle">Ready when you are.</p>
+        </section>
+        <section class="card answer-card" aria-labelledby="floor-answer-title">
+          <div class="card-head">
+            <h2 id="floor-answer-title">Answer</h2>
+            <p id="floor-mechanics" class="check"></p>
+          </div>
+          <p id="floor-question-sent" hidden></p>
+          <p id="floor-answer-origin" class="note" hidden></p>
+          <section id="floor-assistant" class="summary" aria-labelledby="floor-assistant-title" hidden>
+            <h3 id="floor-assistant-title">In short</h3>
+            <p id="floor-summary" aria-live="polite"></p>
+          </section>
+          <div id="floor-answer" class="answer" aria-live="polite">The procedure and stock appear here.</div>
+          <p id="floor-notice" class="banner" role="status" hidden></p>
+        </section>
+      </div>
+      <aside class="rail" aria-label="How the answer was produced">
+        <section class="card" aria-labelledby="floor-tools-title">
+          <h2 id="floor-tools-title">How it answered</h2>
+          <dl id="floor-model" class="facts"></dl>
+          <p id="floor-tool-empty" class="empty">Tool calls appear here as they happen.</p>
+          <ol id="floor-tools" class="timeline" aria-live="polite" aria-relevant="additions text"></ol>
+        </section>
+        <section class="card traces" aria-labelledby="floor-traces-title">
+          <div class="card-head">
+            <h2 id="floor-traces-title">Traces</h2>
+            <button id="floor-refresh" type="button" class="quiet">Refresh</button>
+          </div>
+          <p id="floor-trace-headline" class="headline">Trace status not checked yet.</p>
+          <div class="meter" role="img" aria-label="Share of trace records sent"><span id="floor-trace-bar"></span></div>
+          <dl class="floor-counts">
+            <div><dt>Recorded</dt><dd id="floor-recorded">–</dd></div>
+            <div><dt>Stored here</dt><dd id="floor-stored">–</dd></div>
+            <div><dt>Sent</dt><dd id="floor-sent">–</dd></div>
+            <div><dt>Waiting</dt><dd id="floor-pending">–</dd></div>
+          </dl>
+          <p id="floor-delivery" class="note" role="status"></p>
+          <p id="floor-network-reason" class="note"></p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer>127.0.0.1:8765 · Runs on this laptop</footer>
+</body>
+</html>

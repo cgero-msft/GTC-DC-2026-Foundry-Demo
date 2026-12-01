@@ -1,0 +1,9 @@
+{
+  "scope": "Declared before any attendee scored run; compare the same 15 frozen read-only questions and preserve every answer, error and failed criterion.",
+  "laptop": "Native tool selection may miss an asset or fit detail. Code-rendered answers should stay grounded in the actual returned procedure, part and stock. Unknown faults must explicitly abstain after a real lookup.",
+  "cloud": "Hosted tools cover broader context, but tool selection, completeness, explicit abstention and citations may still fail. A different model is not a correctness guarantee.",
+  "comparison": "Expect some differing text and tool calls. Report criterion passes with resolved, error, missing and not-applicable denominators; do not combine criteria into an overall accuracy claim.",
+  "corrections": "Use canonical Foundry tool message content with the actual call ID at both levels, groundedness tool definitions, and the explicit no-matching-manual wording check from the demonstrated corrected evaluation. These rules apply before the first attendee grade.",
+  "no_shaping": "Do not edit questions, prompts, thresholds or answers after seeing scores. Freeze a new dataset/version explicitly if an experimental comparison is desired.",
+  "provenance": "No author's response captures, portal IDs, grading outputs or historical scores are distributed. All remote runs belong to the attendee's project."
+}

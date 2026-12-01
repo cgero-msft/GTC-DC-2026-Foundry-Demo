@@ -1,0 +1,137 @@
+[build-system]
+requires = ["setuptools==84.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gtc-dc-2026-foundry-demo"
+version = "0.1.0"
+description = "Cloud and offline Microsoft Foundry field-service conference demo."
+requires-python = ">=3.13"
+dependencies = []
+
+# Runtime releases checked against https://pypi.org/pypi/<name>/<version>/json.
+# Build/dev pins also verified against the configured package index.
+[project.optional-dependencies]
+mcp = [
+    "cryptography==46.0.3",
+    "httpx==0.28.1",
+    "mcp==2.3.0",
+    "pydantic==2.14.1",
+    "starlette==1.9.0",
+    "uvicorn==0.54.0",
+]
+scheduler = [
+    "ortools==9.15.6755",
+]
+agent = [
+    "agent-framework-core==1.23.0",
+    "agent-framework-foundry==1.15.0",
+    "agent-framework-foundry-hosting==1.0.0b261022",
+    "agent-framework-openai==1.17.0",
+    "tenacity==9.1.4",
+    "azure-ai-projects==2.7.0",
+    "azure-data-tables==12.7.0",
+    "azure-identity==1.26.0",
+    "azure-monitor-opentelemetry==1.8.11",
+    "azure-monitor-opentelemetry-exporter==1.0.0b58",
+    "azure-storage-blob==12.31.0",
+    "cryptography==46.0.3",
+    "httpx==0.28.1",
+    "mcp==2.3.0",
+    "openai==3.37.0",
+    "pydantic-settings==2.16.1",
+]
+# Hosting b261022 supports mcp>=2.2,<3; do not install the older b261015.
+diagnosis = [
+    "agent-framework-core==1.23.0",
+    "agent-framework-foundry==1.15.0",
+    "agent-framework-openai==1.17.0",
+    "azure-ai-projects==2.7.0",
+    "openai==3.37.0",
+    "opentelemetry-api==1.45.1",
+    "opentelemetry-sdk==1.45.1",
+    "azure-monitor-opentelemetry-exporter==1.0.0b58",
+    "tenacity==9.1.4",
+]
+tools = [
+    "azure-data-tables==12.7.0",
+    "azure-identity==1.26.0",
+    "azure-search-documents==12.0.0",
+    "azure-storage-blob==12.31.0",
+    "cryptography==46.0.3",
+    "cuopt-sh-client==26.10.0",
+    "fastapi==0.162.0",
+    "httpx==0.28.1",
+    "mcp==2.3.0",
+    "ortools==9.15.6755",
+    "pydantic-settings==2.16.1",
+    "uvicorn==0.54.0",
+]
+local = [
+    "agent-framework-core==1.23.0",
+    "agent-framework-openai==1.17.0",
+    "tenacity==9.1.4",
+    "azure-ai-projects==2.7.0",
+    "azure-data-tables==12.7.0",
+    "azure-identity==1.26.0",
+    "azure-monitor-opentelemetry==1.8.11",
+    "azure-monitor-opentelemetry-exporter==1.0.0b58",
+    "azure-storage-blob==12.31.0",
+    "cryptography==46.0.3",
+    "fastapi==0.162.0",
+    "psutil==7.2.2",
+    "httpx2==2.16.0",
+    "httpx==0.28.1",
+    "mcp==2.3.0",
+    "openai==3.37.0",
+    "opentelemetry-api==1.45.1",
+    "opentelemetry-sdk==1.45.1",
+    # Offline scheduling queues the action; the approved cloud solver executes it.
+    "pydantic-settings==2.16.1",
+    "pyttsx3==2.99; sys_platform == 'win32'",
+    "sounddevice==0.5.6; sys_platform == 'win32'",
+    "uvicorn==0.54.0",
+]
+dev = [
+    "pytest==9.1.1",
+    "ruff==0.17.1",
+]
+cloud-data = [
+    "azure-data-tables==12.7.0",
+    "azure-identity==1.26.0",
+    "azure-storage-blob==12.31.0",
+    "httpx==0.28.1",
+]
+floor-observe = [
+    "azure-monitor-query==2.0.0",
+]
+floor-ui-test = [
+    "playwright==1.65.1",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+field_agent = ["instructions.md", "local_instructions.md"]
+diagnosis_cache = ["demo_config.json"]
+local_runtime = ["static/*.html", "static/*.css", "static/*.js"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = [
+    "field_agent", "field_agent.*", "field_console", "field_console.*",
+    "mcp_servers", "mcp_servers.*",
+    "local_runtime", "local_runtime.*", "diagnosis_cache", "diagnosis_cache.*",
+]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+pythonpath = ["src"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+extend-exclude = [".runtime", ".azure", "build", "dist", ".tools", ".venv-x64", ".venv-agent", ".venv-local"]

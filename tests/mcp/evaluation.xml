@@ -1,0 +1,42 @@
+<evaluation>
+  <qa_pair>
+    <question>Use the unmodified seed-42 snapshot for demo date 2026-11-18. Identify PMP-003's model, find its mechanical seal kit, and compare the four stocking locations. How many kits are available at the depot with the most stock? Reply with the integer only.</question>
+    <answer>4</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Use the unmodified seed-42 snapshot. Resolve PMP-003's model and inspect its E42 repair history from 2026-08-11 through 2026-11-17. What is the median interval in days between successive E42 repairs? Reply with the integer only.</question>
+    <answer>14</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Use the unmodified seed-42 snapshot. Inspect PMP-003's E42 repair history and its six monthly vibration readings. Relative to the August reading, what is the November percentage increase, rounded to the nearest whole percent? Reply with the integer only, without a percent sign.</question>
+    <answer>29</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Use the unmodified seed-42 snapshot. Identify PMP-003's model, find its bearing replacement part, and aggregate that part's stock across both trucks and both depots. How many bearing sets are available in total? Reply with the integer only.</question>
+    <answer>8</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Use the unmodified seed-42 snapshot. Identify FAN-201's model and the matching motor part, then calculate the cost of three motors from the returned unit price. Do not place an order. Reply with the total in dollars using two decimal places, without a currency symbol.</question>
+    <answer>3720.00</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Use the unmodified seed-42 snapshot and the crew schedule for 2026-11-19. Identify PMP-003's site, then find the technician with laser-alignment skills who is initially assigned away from that site. Reply with that technician's full name only. Do not change the schedule.</question>
+    <answer>Dana Whitfield</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Use the unmodified seed-42 snapshot. Resolve PMP-003's model, find its mechanical seal kit, and compare the two truck inventories. Which truck already has one of those kits? Reply with the location ID only.</question>
+    <answer>TRUCK-15</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Use the unmodified seed-42 snapshot. Resolve YAW-W12's model, identify the matching brake pad set, and compare depot availability. Which depot has two of those pad sets while the other has none? Reply with the location ID only.</question>
+    <answer>DEPOT-B</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Use the unmodified seed-42 snapshot. Identify the mechanical seal kit for PMP-003, read its stock and unit price, and calculate the value of all four kits held by DEPOT-B. Do not order or move stock. Reply with the dollar value using two decimal places, without a currency symbol.</question>
+    <answer>1648.00</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Use the unmodified seed-42 snapshot. Inspect PMP-003's E42 repair history and vibration series. During the most recent month represented by the vibration data, what was the date of the last recorded E42 repair? Reply using YYYY-MM-DD only.</question>
+    <answer>2026-11-17</answer>
+  </qa_pair>
+</evaluation>
