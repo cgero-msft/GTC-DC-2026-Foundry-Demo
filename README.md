@@ -46,41 +46,18 @@ how they are secured, are in [Architecture and operations](docs/architecture-ope
 ## What you need to bring
 
 The repository supplies the code, the synthetic data and the setup commands.
-You bring the hardware, the accounts and the access below.
-
-**To run the local agent**
+These are the things that can take time to arrange:
 
 | You bring | Details |
 | --- | --- |
-| A Windows PC with an NVIDIA GPU | The Foundry Local catalog must offer your machine the `WebGPUExecutionProvider` and the exact model `qwen2.5-7b-instruct-generic-gpu:4`. The session ran on a Surface Laptop Ultra with an NVIDIA RTX Spark GPU. |
-| The NVIDIA driver | `nvidia-smi.exe` must be on the path; the memory protections read it. |
-| Python 3.13 | Native CPython for Windows, already installed. `setup --install` then adds the Foundry Local SDK, Microsoft Agent Framework and the other packages. There is no separate Foundry Local installer to run. |
-| Git | To clone the repository into a short path. |
-| Free disk space | Several GB for the Python environments and the model files. Check the catalog size before downloading. |
-| An internet connection | For the install and the model download. None is needed afterwards. |
-| Microsoft Edge | To open the page. The evaluation run also drives Edge. |
-
-See the official [Foundry Local prerequisites](https://learn.microsoft.com/azure/foundry-local/get-started)
-for supported operating systems and runtimes.
-
-**To build the full cloud and local demo, also**
-
-| You bring | Details |
-| --- | --- |
-| An Azure account with an active subscription | One you are allowed to spend on. See the cost below. |
-| Permission to create resources and assign roles | Owner on the subscription, or Contributor together with a role that can assign roles. Contributor alone cannot assign roles. |
-| Fireworks on Foundry turned on for the subscription | It serves the NVIDIA Nemotron models. A subscription Owner or Contributor reads the terms and registers the `Fireworks.EnableDeploy` feature once. |
+| A Windows PC with an NVIDIA GPU | Needed for everything here. The Foundry Local catalog must offer your machine the `WebGPUExecutionProvider` and the exact model `qwen2.5-7b-instruct-generic-gpu:4`, and the NVIDIA driver's `nvidia-smi.exe` must be on the path. The session ran on a Surface Laptop Ultra with an NVIDIA RTX Spark GPU. See the official [Foundry Local prerequisites](https://learn.microsoft.com/azure/foundry-local/get-started). |
+| An Azure subscription where you can create resources and assign roles | For the cloud half. Owner on the subscription, or Contributor together with a role that can assign roles. Contributor alone cannot assign roles. |
+| Fireworks on Foundry turned on for that subscription | It serves the NVIDIA Nemotron models. A subscription Owner or Contributor reads the terms and registers the `Fireworks.EnableDeploy` feature once. |
 | Model quota in West US 3 | For the five deployments in `config/models.json`: Nemotron 3 Ultra, Nemotron Lightning, the model router, GPT-5.4 mini and text-embedding-3-large. The setup does not substitute other models. |
-| Foundry hosted agents in West US 3 | The cloud agent runs in Foundry Agent Service. Check that your subscription can create hosted agents in that region. |
-| Azure CLI, PowerShell 7 and the Azure Developer CLI (azd) | azd 1.37.0 or later, with its `azure.ai.agents` extension at 1.0.0-beta.22 or later. `azure.yaml` sets these minimums. |
-| Your public IPv4 address | It is added to the Azure Storage firewall so you can load the data. On a corporate network, ask which address or route is approved. |
-| A network connection you can drop | Ethernet you can unplug or Wi-Fi you can turn off, for the offline part. |
-| A microphone (optional) | Only for speech. |
-| Node.js (optional) | Only for the UI tests. |
 
-You do **not** need Docker, a GPU in Azure, or an NVIDIA account or API key.
-[Azure setup](docs/cloud-setup.md) explains each item and maps every product
-name on the slide to the step that creates it.
+The software to install is named in the steps that use it: the local quickstart
+below and [Azure setup](docs/cloud-setup.md), which also maps every product name
+on the slide to the step that creates it.
 
 **What it costs.** The local agent costs nothing to run. The Azure half is
 billed while its resource group exists: about **$4 a day** when idle, at West
@@ -92,7 +69,7 @@ Delete the resource group when you are done.
 
 Clone into a **short path**, such as `C:\src\gtc-demo`, to stay inside Windows
 path-length limits. Work in the repository root, in ordinary PowerShell, with
-Python 3.13 already installed:
+native CPython 3.13 for Windows already installed:
 
 ```powershell
 py -3.13 scripts\demo.py setup --install
