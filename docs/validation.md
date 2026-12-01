@@ -58,9 +58,15 @@ that machine (712 passed, 4 skipped, and the same 2 Windows-only memory tests
 failing), whole-tree Ruff passes, the source check reports no findings across
 195 files, and no module imports a removed file.
 
-**Not yet re-run after the changes:** the full suite on Windows, the JavaScript
-UI tests, and the Bicep compilation. Run the commands in "Reproduce the local
-checks" below on Windows and update this section before relying on it.
+The repository's GitHub workflow then ran on a hosted Windows x64 runner with
+CPython 3.13 (1 December 2026 UTC), and every step passed: 714 passed and 4
+skipped in the Python suite, 13 of 13 JavaScript UI tests, Ruff, the source
+check, fixture preparation and the main Bicep compilation.
+
+**Still not done after the changes:** a run on the original Windows on Arm
+machine, the optional diagnosis Bicep compilation, and anything that needs a
+real model, a microphone or Azure. Those remain as listed under "Intentionally
+not claimed".
 
 ## Reproduce the local checks
 

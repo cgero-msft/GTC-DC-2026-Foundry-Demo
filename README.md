@@ -14,9 +14,10 @@ equipment.** The scenario date is fixed at 2026-11-18.
 
 This is a snapshot taken on 30 November 2026, not a maintained product.
 
-- **Tested on one machine.** The demo was built and shown on a Windows on Arm
-  laptop with an NVIDIA RTX GPU. Ordinary x64 Windows PCs have not been tested.
-  Nothing in the local setup blocks x64, but nobody has tried it yet.
+- **Run on one machine.** The demo was built and shown on a Windows on Arm
+  laptop with an NVIDIA RTX GPU. The automated tests also pass on a hosted x64
+  Windows runner, but the demo itself has not been run on an x64 PC. Nothing in
+  the local setup blocks x64; nobody has tried it yet.
 - **Not yet re-run from this packaged copy.** The automated tests and the data
   preparation pass from this source. A real model run, a fresh Azure deployment
   and a real disconnect have not been repeated from it. Expect to troubleshoot,
