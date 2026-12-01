@@ -7,8 +7,7 @@ network returns, the traces recorded offline are sent to your Foundry project.
 
 This repository is the source for the demo shown at GTC-DC 2026, packaged so you
 can build your own copy. Everything in it is synthetic: Contoso, the equipment,
-the work orders, the parts and the manuals. **Do not use the manuals on real
-equipment.** The scenario date is fixed at 2026-11-18.
+the work orders, the parts and the manuals.
 
 ## Status: read this first
 
