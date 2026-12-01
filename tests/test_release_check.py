@@ -23,6 +23,18 @@ def test_literal_credentials_and_author_paths_block_release_without_echoing_them
     assert private not in str(findings) and "example-person" not in str(findings)
 
 
+def test_png_images_are_accepted_only_under_docs_images(tmp_path):
+    png = b"\x89PNG\r\n\x1a\n" + b"synthetic image bytes \xff\xfe"
+    (tmp_path / "docs" / "images").mkdir(parents=True)
+    (tmp_path / "docs" / "images" / "diagram.png").write_bytes(png)
+    (tmp_path / "docs" / "images" / "not-an-image.png").write_bytes(b"plain bytes \xff\xfe")
+    (tmp_path / "stray.png").write_bytes(png)
+    files, findings = scan(tmp_path)
+    assert {path.name for path in files} == {"diagram.png", "not-an-image.png", "stray.png"}
+    assert sorted((item["file"], item["kind"]) for item in findings) == [
+        ("docs/images/not-an-image.png", "unexpected_binary"), ("stray.png", "unreviewed_file_type")]
+
+
 def test_release_zip_is_source_only_and_never_overwrites(tmp_path):
     (tmp_path / "README.md").write_text("Public guide", "utf-8")
     (tmp_path / ".runtime").mkdir()

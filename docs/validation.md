@@ -48,6 +48,8 @@ changes.
   to match.
 - Package installation now retries on a slow network (`setup --install` and the
   GitHub workflow).
+- The architecture slide was added as `docs/images/architecture.png`, and the
+  source check now accepts PNG images in that one folder, with a test.
 - The documents were renamed and rewritten, and two test skip messages and one
   printed hint were reworded. No agent, tool, prompt, evaluation or
   infrastructure code was changed.

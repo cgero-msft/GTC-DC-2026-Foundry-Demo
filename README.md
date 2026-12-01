@@ -25,16 +25,14 @@ Optional extras: speak the question with push-to-talk (transcribed on the
 laptop), and score cloud and laptop on the same 15 questions with Foundry
 evaluations.
 
-```mermaid
-flowchart LR
-  Page["Browser page on the laptop"] --> Route{"Network up?"}
-  Route -->|Online| Cloud["Foundry hosted agent, Nemotron 3 Ultra"]
-  Cloud --> Toolbox["Foundry Toolbox: work orders, parts, scheduling, manuals"]
-  Route -->|Offline| Local["Foundry Local on the laptop, Qwen 2.5 7B on the GPU"]
-  Local --> LocalTools["Three read-only tools over cached data and manuals"]
-  Cloud --> Traces["Application Insights and Foundry traces"]
-  Local -. "stored offline, sent on reconnect" .-> Traces
-```
+## Architecture
+
+![Architecture slide, Hybrid Intelligence. A technician asks an Agent Framework app. Online, it uses a Foundry hosted agent in Azure with Foundry Toolbox, Foundry IQ, a model router and Nemotron 3 Ultra. Offline, it uses a local agent on the laptop with local tools, cached data and Qwen 2.5 7B on Foundry Local. Traces from both reach Application Insights.](docs/images/architecture.png)
+
+This is the architecture slide from the session. Online, the request goes to the
+hosted agent in Azure. Offline, it goes to the local agent on the laptop. Traces
+from both end up in the same Foundry project. The resources behind each box, and
+how they are secured, are in [Architecture and operations](docs/architecture-operations.md).
 
 ## Choose a starting point
 

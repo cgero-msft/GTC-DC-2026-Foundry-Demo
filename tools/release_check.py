@@ -12,6 +12,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 EXCLUDED = {".git", ".azure", ".runtime", ".venv", "__pycache__", ".pytest_cache", ".ruff_cache", "build", "dist"}
 DENIED_SUFFIXES = {".pem", ".key", ".pfx", ".p12", ".db", ".blob", ".wav", ".mp4", ".log", ".zip"}
+IMAGE_DIRECTORY = ("docs", "images")
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 EXTENSIONS = {".py", ".json", ".jsonl", ".yaml", ".yml", ".bicep", ".md", ".toml", ".txt", ".csv", ".html", ".css", ".js", ".cjs", ".ps1", ".sh", ".xml"}
 PATTERNS = {
     "private_windows_home": re.compile(r"(?i)[a-z]:[\\/]+Users[\\/]+[^\s\\/'\"]+"),
@@ -64,6 +66,10 @@ def scan(root):
         files.append(path)
         if (path.name.startswith(".env") and path.name != ".env.example") or path.suffix.casefold() in DENIED_SUFFIXES:
             findings.append({"file": name, "kind": "private_or_generated_file"})
+            continue
+        if path.suffix.casefold() == ".png" and path.relative_to(root).parts[:2] == IMAGE_DIRECTORY:
+            if not path.read_bytes().startswith(PNG_SIGNATURE):
+                findings.append({"file": name, "kind": "unexpected_binary"})
             continue
         if path.suffix not in EXTENSIONS and path.name not in {"LICENSE", "Dockerfile", ".gitignore", ".gitattributes", ".dockerignore", ".env.example", ".agentignore"}:
             findings.append({"file": name, "kind": "unreviewed_file_type"})
