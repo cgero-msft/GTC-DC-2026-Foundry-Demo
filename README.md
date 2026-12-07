@@ -10,6 +10,15 @@ can build your own copy. Everything in it is synthetic: Contoso, the equipment,
 the work orders, the parts and the manuals.
 
 
+## Watch the demo
+
+The live demo from the GTC-DC 2026 session (6 min 44 s): the same question
+answered online, then offline with the network unplugged, then the traces and
+the cloud-versus-laptop evaluation in Foundry.
+
+- Watch on YouTube: <https://youtu.be/-aOaxCAxebY>
+- Download the video: [docs/media/gtc-dc-2026-live-demo.mp4](docs/media/gtc-dc-2026-live-demo.mp4) (1080p, 32 MB)
+
 ## What you will see
 
 1. Open one browser page, `http://127.0.0.1:8765/floor`.
@@ -129,6 +138,7 @@ fixtures, not as a cloud snapshot.
 | `scripts\demo.py` | The supported entry point. Run it with `--help`. |
 | `src` | The agent, the page, the local tools and the authenticated MCP tool services. |
 | `infra` | Bicep for the Azure resources, scoped to your own resource group. |
+| `docs` | Setup, walkthrough and architecture guides; `docs/media` holds the session's live-demo video. |
 | `data` | Synthetic CSVs and manuals. |
 | `evals` | The frozen 15-question comparison set. No captured answers or scores are included. |
 | `tests` | Unit tests with injected dependencies. No Azure sign-in is needed. |
