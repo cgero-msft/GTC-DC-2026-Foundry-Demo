@@ -16,7 +16,6 @@ The live demo from the GTC-DC 2026 session (6 min 44 s): the same question
 answered online, then offline with the network unplugged, then the traces and
 the cloud-versus-laptop evaluation in Foundry.
 
-- Watch on YouTube: <https://youtu.be/-aOaxCAxebY>
 - Download the video: [docs/media/gtc-dc-2026-live-demo.mp4](docs/media/gtc-dc-2026-live-demo.mp4) (1080p, 32 MB)
 
 ## What you will see
